@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Sora — Portofolio & Reservasi Make-Up Artist",
+  "description": "Platform portofolio rias pengantin, editorial mode, konsultasi complexion personal, dan sistem pemesanan jadwal Make-Up Artist profesional.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

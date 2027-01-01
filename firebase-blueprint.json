@@ -1,0 +1,288 @@
+{
+  "entities": {
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Data reservasi jadwal make-up klien yang login menggunakan akun Google.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID akun Google pemesan",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookingCode": {
+          "type": "string",
+          "description": "Kode unik reservasi make-up",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Nama lengkap klien pemesan",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "clientEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Alamat email Google klien pemesan",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "Nomor WhatsApp aktif klien",
+          "minLength": 6,
+          "maxLength": 40
+        },
+        "eventDate": {
+          "type": "string",
+          "description": "Tanggal acara make-up (YYYY-MM-DD)",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "timeSlotLabel": {
+          "type": "string",
+          "description": "Ringkasan jadwal jam mulai dan jam selesai make-up",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "prepLockTime": {
+          "type": "string",
+          "description": "Jam mulai lock persiapan make-up (HH:mm)",
+          "minLength": 4,
+          "maxLength": 16
+        },
+        "targetFinishTime": {
+          "type": "string",
+          "description": "Jam selesai make-up (HH:mm)",
+          "minLength": 4,
+          "maxLength": 16
+        },
+        "personCount": {
+          "type": "number",
+          "description": "Jumlah orang yang dirias"
+        },
+        "packageName": {
+          "type": "string",
+          "description": "Nama paket layanan make-up yang dipilih",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "venueAddress": {
+          "type": "string",
+          "description": "Alamat lengkap lokasi rias",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total biaya keseluruhan dalam Rupiah"
+        },
+        "amountDueNow": {
+          "type": "number",
+          "description": "Nominal pembayaran saat ini (DP 50% atau Lunas 100%)"
+        },
+        "paymentPlan": {
+          "type": "string",
+          "description": "Skema pembayaran yang dipilih klien",
+          "enum": ["dp_50", "full_100"],
+          "minLength": 5,
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "description": "Status verifikasi reservasi",
+          "enum": [
+            "Menunggu Konfirmasi DP",
+            "Jadwal Terkunci (DP Lunas)",
+            "Bukti Pelunasan Masuk (Menunggu Klik Lunas)",
+            "Lunas 100%",
+            "Dibatalkan"
+          ],
+          "minLength": 5,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen reservasi (server timestamp)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan dokumen reservasi (server timestamp)"
+        }
+      },
+      "required": [
+        "ownerId",
+        "bookingCode",
+        "clientName",
+        "clientEmail",
+        "whatsapp",
+        "eventDate",
+        "timeSlotLabel",
+        "prepLockTime",
+        "targetFinishTime",
+        "personCount",
+        "packageName",
+        "venueAddress",
+        "totalAmount",
+        "amountDueNow",
+        "paymentPlan",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Daftar UID admin studio yang memiliki hak akses penuh.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID Firebase Auth admin",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email terverifikasi admin",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen admin"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Ulasan, rating bintang 1-5, dan upload foto hasil riasan make-up dari klien nyata.",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "description": "ID pesanan rias terkait",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bookingCode": {
+          "type": "string",
+          "description": "Kode reservasi make-up",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "clientUid": {
+          "type": "string",
+          "description": "UID akun Google klien yang memberikan ulasan",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Nama lengkap klien yang memberikan ulasan",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "clientEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Email klien",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "clientPhotoUrl": {
+          "type": "string",
+          "description": "Foto profil klien (opsional)",
+          "maxLength": 1000
+        },
+        "packageName": {
+          "type": "string",
+          "description": "Nama paket make-up yang diulas",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "description": "Kategori layanan make-up (wedding, wisuda, party, dsb)",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number",
+          "description": "Nilai rating bintang dari 1 sampai 5"
+        },
+        "comment": {
+          "type": "string",
+          "description": "Isi komentar dan ulasan klien",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "clientMakeupPhotoUrl": {
+          "type": "string",
+          "description": "Foto hasil makeup yang di-upload oleh klien (data URL atau image URL)",
+          "maxLength": 800000
+        },
+        "eventDate": {
+          "type": "string",
+          "description": "Tanggal acara make-up (YYYY-MM-DD)",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "description": "Status ulasan (active / deleted)",
+          "enum": ["active", "deleted"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan ulasan"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan ulasan"
+        }
+      },
+      "required": [
+        "bookingId",
+        "clientUid",
+        "clientName",
+        "packageName",
+        "category",
+        "rating",
+        "comment",
+        "eventDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/reservations/{reservationId}": {
+      "schema": "Reservation",
+      "description": "Koleksi reservasi jadwal make-up klien yang telah login dengan Google."
+    },
+    "/admins/{adminId}": {
+      "schema": "AdminRecord",
+      "description": "Koleksi dokumen penanda hak akses admin studio."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Koleksi ulasan rating dan foto hasil makeup dari klien nyata."
+    }
+  }
+}
